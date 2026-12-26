@@ -90,6 +90,9 @@ elif [[ ${MACHINE_ID} = container ]] ; then
 
 elif [[ ${MACHINE_ID} = noaacloud ]] ; then
     # We are on NOAA Cloud
+    if [[ -e /usr/share/lmod/lmod/init/bash ]] ; then
+        source /usr/share/lmod/lmod/init/bash
+    fi
     module purge
 
 elif [[ ${MACHINE_ID} = aws-ec2 ]] ; then
